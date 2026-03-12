@@ -6,26 +6,51 @@ This is a fork of [sudheer-ranga/aliexpress-product-scraper](https://github.com/
 
 ---
 
-## Setup
+## Setup (Raspberry Pi — tested on Pi 5, aarch64)
 
-**Requirements:** Node v24+
+**Requirements:** Node v24+, pnpm
 
-**1. Install the library's dependencies:**
+### 1. Install Node v24 via nvm
 ```bash
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash
+source ~/.bashrc
+nvm install 24
+nvm use 24
+```
+
+> ⚠️ If nvm prompts you to run `nvm use --delete-prefix`, **don't**. It will wipe your `.npmrc`.
+> If you already ran it, restore it with:
+> `echo "prefix=/home/connector/.npm-global" > ~/.npmrc`
+
+### 2. Install pnpm
+```bash
+npm install -g pnpm
+```
+
+### 3. Install the library's dependencies
+```bash
+cd aliexpress-scraper
 pnpm install
 ```
 
-**2. Install express (wrapper dependency — separate from the library):**
+### 4. Install express via pnpm
+Use pnpm here — not npm. Mixing npm and pnpm in the same project causes conflicts.
 ```bash
-npm install express
+pnpm add express
 ```
 
-**3. Start the service:**
+### 5. Puppeteer + Chromium on ARM
+Puppeteer's bundled Chrome binary does not run on ARM (aarch64). The Pi has system Chromium
+already installed — use that instead by passing an environment variable at startup.
+
+No extra install needed. Just use the start command below.
+
+### 6. Start the service
 ```bash
-node server.js
+PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium node server.js
 ```
 
-The service starts on port `3001` by default. Override with `PORT=xxxx node server.js`.
+The service starts on port `3001` by default. Override with `PORT=xxxx PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium node server.js`.
 
 ---
 

@@ -50,6 +50,7 @@
   "dependencies": {
     "@faker-js/faker": "10.2.0",
     "cheerio": "1.2.0",
+    "express": "^5.2.1",
     "node-fetch": "3.3.2",
     "puppeteer": "24.37.1",
     "puppeteer-extra": "^3.3.6",
